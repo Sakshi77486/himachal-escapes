@@ -1,0 +1,505 @@
+
+/* =========================================
+   HIMACHAL ESCAPES - RESPONSIVE NAVBAR
+========================================= */
+
+/* HEADER */
+
+.he-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+  padding: 22px 3.2%;
+
+  background: transparent;
+  color: #fff;
+}
+
+/* =========================================
+   BRAND / LOGO
+========================================= */
+
+.he-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  color: #fff;
+  text-decoration: none;
+}
+
+.he-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+
+  font-size: 25px;
+}
+
+.he-brand > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.he-brand strong {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+.he-brand small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.he-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: clamp(16px, 2.5vw, 42px);
+}
+
+.he-header-actions > a,
+.he-header-actions > button {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  color: #fff;
+  text-decoration: none;
+}
+
+/* NAVIGATION LINKS */
+
+.he-header-actions > a {
+  transition: opacity 0.2s ease;
+}
+
+.he-header-actions > a:hover {
+  opacity: 0.75;
+}
+
+/* PARTNER BUTTON */
+
+.he-header-actions > .he-partner-button {
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+  color: #fff;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.he-header-actions > .he-partner-button:hover {
+  color: #f0d9a5;
+}
+
+/* LOGIN BUTTON */
+
+.he-header-actions > .he-login-button {
+  padding: 11px 21px;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+
+  background: transparent;
+  color: #fff;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.he-header-actions > .he-login-button:hover {
+  background: #fff;
+  color: #243d31;
+}
+
+/* =========================================
+   LANGUAGE SELECTOR
+========================================= */
+
+.he-language {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #fff;
+}
+
+.he-language select {
+  max-width: 150px;
+
+  padding: 7px 5px;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: #fff;
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.he-language select option {
+  color: #222;
+  background: #fff;
+}
+
+/* =========================================
+   HAMBURGER BUTTON
+========================================= */
+
+.he-menu-toggle {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+
+  background: rgba(24, 55, 46, 0.35);
+  color: #fff;
+
+  cursor: pointer;
+}
+
+/* Hamburger lines */
+
+.he-menu-icon {
+  width: 21px;
+  height: 17px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.he-menu-icon span {
+  display: block;
+
+  width: 100%;
+  height: 2px;
+
+  border-radius: 3px;
+  background: #fff;
+
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Hamburger to X animation */
+
+.he-menu-icon.open span:first-child {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.he-menu-icon.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.he-menu-icon.open span:last-child {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) and (min-width: 761px) {
+
+  .he-header {
+    padding: 18px 3%;
+    gap: 16px;
+  }
+
+  .he-brand strong {
+    font-size: 17px;
+  }
+
+  .he-header-actions {
+    gap: 15px;
+  }
+
+  .he-header-actions > a,
+  .he-header-actions > button {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   MOBILE NAVBAR
+========================================= */
+
+@media (max-width: 760px) {
+
+  /* HEADER */
+
+  .he-header {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 5%;
+    gap: 12px;
+  }
+
+  /* LOGO */
+
+  .he-brand {
+    gap: 9px;
+  }
+
+  .he-brand strong {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .he-brand small {
+    font-size: 7px;
+    letter-spacing: 1.4px;
+  }
+
+  .he-brand-mark {
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+  }
+
+  /* SHOW HAMBURGER */
+
+  .he-menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  /* HIDE NAVIGATION BY DEFAULT */
+
+  .he-header .he-header-actions {
+    display: none;
+
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 5%;
+
+    width: 90%;
+    max-width: 500px;
+    max-height: min(75vh, 560px);
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    gap: 0;
+    padding: 12px 20px 18px;
+
+    background: rgba(24, 55, 46, 0.98);
+    color: #fff;
+
+    border: 1px solid rgba(232, 212, 165, 0.3);
+    border-radius: 14px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* OPEN ONLY AFTER HAMBURGER CLICK */
+
+  .he-header .he-header-actions.is-open {
+    display: flex;
+  }
+
+  /* NAVIGATION LINKS */
+
+  .he-header-actions > a {
+    display: block;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 15px 5px;
+
+    font-size: 14px;
+    color: #f8f5ed;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  .he-header-actions > a:hover {
+    color: #e8d4a5;
+    opacity: 1;
+  }
+
+  /* PARTNER BUTTON */
+
+  .he-header-actions > .he-partner-button {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 15px 5px;
+
+    text-align: left;
+    font-size: 14px;
+
+    color: #f8f5ed;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  /* LANGUAGE SELECTOR */
+
+  .he-header-actions .he-language {
+    display: flex;
+    align-items: center;
+
+    padding: 15px 5px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  .he-language select {
+    max-width: 100%;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  /* LOGIN BUTTON */
+
+  .he-header-actions > .he-login-button {
+    display: block;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-top: 15px;
+    padding: 13px;
+
+    border: 1px solid #e8d4a5;
+    border-radius: 30px;
+
+    background: transparent;
+    color: #f8f5ed;
+
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .he-header-actions > .he-login-button:hover {
+    background: #e8d4a5;
+    color: #18372e;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .he-header {
+    padding: 13px 4%;
+  }
+
+  .he-brand {
+    gap: 7px;
+  }
+
+  .he-brand strong {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .he-brand small {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .he-menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* =========================================
+   EQUAL NAVBAR TEXT SIZE & ALIGNMENT
+========================================= */
+
+.he-header-actions {
+  align-items: center;
+}
+
+.he-header-actions > a,
+.he-header-actions > button,
+.he-header-actions .he-language,
+.he-header-actions .he-language select {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+.he-header-actions > a,
+.he-header-actions > button,
+.he-header-actions .he-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.he-header-actions .he-language select {
+  padding: 7px 5px;
+}
+
+.he-header-actions > .he-login-button {
+  min-height: 42px;
+  box-sizing: border-box;
+}

@@ -1,0 +1,126 @@
+
+.admin-sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.admin-brand {
+  min-height: 105px;
+  padding: 25px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.admin-brand strong {
+  color: var(--teal);
+}
+
+.brand-icon {
+  color: var(--teal);
+  font-size: 30px;
+}
+
+.admin-search {
+  margin: 20px 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+}
+
+.admin-search input {
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.admin-navigation {
+  padding: 0 15px;
+}
+
+.admin-nav-item {
+  width: 100%;
+  padding: 15px 13px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text);
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-nav-item:hover,
+.admin-nav-item.active {
+  background: #20383c;
+  color: var(--teal);
+}
+
+.nav-icon {
+  width: 22px;
+  font-size: 20px;
+}
+
+.nav-arrow {
+  margin-left: auto;
+  font-size: 22px;
+}
+
+.admin-submenu {
+  padding: 0 0 8px 43px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-submenu button {
+  padding: 10px 5px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.admin-submenu button:hover,
+.admin-submenu button.active {
+  color: var(--teal);
+}
+
+.admin-logout {
+  margin: auto 16px 20px;
+  padding: 13px;
+  background: #302124;
+  border: 1px solid #55343a;
+  border-radius: 8px;
+  color: #ff9292;
+  cursor: pointer;
+  font-size: 14px;
+}

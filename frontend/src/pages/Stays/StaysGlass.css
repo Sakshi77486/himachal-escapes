@@ -1,0 +1,807 @@
+
+/* =========================================
+   HIMACHAL ESCAPES
+   PREMIUM FOREST GLASS DESIGN SYSTEM
+========================================= */
+
+.he-stays-page {
+  --forest: #102f24;
+  --forest-dark: #091f18;
+  --forest-light: #244a39;
+  --cream: #f7f5ed;
+  --gold: #d7b879;
+  --text: #24352d;
+  --muted: #788078;
+
+  --glass: rgba(255, 255, 255, 0.76);
+  --glass-strong: rgba(255, 255, 255, 0.91);
+  --glass-border: rgba(255, 255, 255, 0.55);
+
+  --shadow:
+    0 12px 40px rgba(16, 47, 36, 0.09);
+
+  --shadow-hover:
+    0 20px 55px rgba(16, 47, 36, 0.16);
+
+  color: var(--text);
+  background: var(--cream);
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+.he-stays-page *,
+.he-stays-page *::before,
+.he-stays-page *::after {
+  box-sizing: border-box;
+}
+
+/* GLASS UTILITY */
+
+.he-glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.he-glass-dark {
+  background: rgba(9, 31, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* LISTING HEADING */
+
+.he-stays-listing {
+  padding: 145px 6% 80px;
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(215, 184, 121, 0.10),
+      transparent 35%
+    ),
+    var(--cream);
+}
+
+.he-stays-listing-heading h2 {
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -1.3px;
+}
+
+.he-stays-kicker {
+  color: #a47c38;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* FILTER SIDEBAR */
+
+.he-stays-sidebar {
+  position: sticky;
+  top: 110px;
+  padding: 25px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: var(--shadow);
+}
+
+.he-filter-heading h3 {
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.he-filter-group {
+  border-top: 1px solid rgba(16, 47, 36, 0.10);
+}
+
+.he-filter-option {
+  transition: color 0.2s ease;
+}
+
+.he-filter-option:hover {
+  color: var(--forest);
+}
+
+/* TOOLBAR */
+
+.he-stays-toolbar {
+  padding: 15px 18px;
+  margin-bottom: 22px;
+
+  border: 1px solid #eaece5;
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px);
+}
+
+.he-stays-toolbar h3 {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+/* PROPERTY CARDS */
+
+.he-stay-card {
+  border: 1px solid rgba(16, 47, 36, 0.08);
+  border-radius: 17px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.91);
+
+  box-shadow: 0 8px 30px rgba(16, 47, 36, 0.06);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.he-stay-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(215, 184, 121, 0.65);
+}
+
+.he-stay-image {
+  height: 225px;
+  position: relative;
+  overflow: hidden;
+}
+
+.he-stay-image img {
+  transition: transform 0.65s ease;
+}
+
+.he-stay-card:hover .he-stay-image img {
+  transform: scale(1.06);
+}
+
+.he-stay-type {
+  background: rgba(9, 31, 24, 0.83);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  padding: 8px 13px;
+}
+
+.he-stay-information {
+  padding: 22px;
+}
+
+.he-stay-information h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: var(--forest);
+}
+
+.he-stay-bottom {
+  border-top: 1px solid #ecece5;
+  padding-top: 17px;
+}
+
+.he-stay-bottom strong {
+  color: var(--forest);
+  font-size: 21px;
+}
+
+.he-stay-bottom button {
+  background: var(--forest);
+  border-radius: 8px;
+  padding: 12px 17px;
+  transition: 0.25s ease;
+}
+
+.he-stay-bottom button:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+/* GUEST COUNTER */
+
+.guest-counter {
+  border: 1px solid rgba(16, 47, 36, 0.13);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.guest-counter button {
+  background: var(--cream);
+  transition: 0.2s ease;
+}
+
+.guest-counter button:hover:not(:disabled) {
+  background: var(--forest);
+  color: white;
+}
+
+/* VIEW BUTTONS */
+
+.he-stays-view-buttons button {
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.he-stays-view-buttons button.active {
+  background: var(--forest);
+  box-shadow: 0 5px 15px rgba(16, 47, 36, 0.18);
+}
+
+/* PROPERTY MODAL */
+
+.he-stay-modal-backdrop {
+  background: rgba(5, 20, 14, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.he-stay-modal {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+}
+
+.he-stay-modal-content {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f8faf6
+  );
+}
+
+.he-stay-modal-content h2 {
+  font-family: Georgia, serif;
+  color: var(--forest);
+}
+
+.he-stay-modal-content ul li {
+  border-radius: 10px;
+  background: rgba(16, 47, 36, 0.025);
+}
+
+.he-stay-modal-book {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(15px);
+}
+
+/* FOOTER */
+
+.he-stays-footer {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(215, 184, 121, 0.13),
+      transparent 55%
+    ),
+    var(--forest-dark);
+  padding: 65px 20px 28px;
+}
+
+.he-stays-footer h2 {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+/* ACCESSIBILITY */
+
+.he-stays-page button:focus-visible,
+.he-stays-page input:focus-visible,
+.he-stays-page select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .he-stays-sidebar {
+    top: 95px;
+  }
+}
+
+@media (max-width: 760px) {
+  .he-stays-listing {
+    padding: 115px 5% 55px;
+  }
+
+  .he-stays-sidebar {
+    position: static;
+    padding: 20px;
+  }
+
+  .he-stay-image {
+    height: 215px;
+  }
+
+  .he-stay-information {
+    padding: 18px;
+  }
+
+  .he-stay-modal-content {
+    padding: 24px 18px 28px;
+  }
+
+  .he-stay-modal-book {
+    position: static;
+    margin: 25px -18px -28px;
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .he-stays-listing {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .he-stay-information h3 {
+    font-size: 20px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .he-stays-page *,
+  .he-stays-page *::before,
+  .he-stays-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================
+   HIMACHAL ESCAPES - REAL GLASS EFFECT
+===================================== */
+
+/* Atmospheric background */
+.he-stays-page .he-stays-listing {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(215, 184, 121, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 60%,
+      rgba(36, 74, 57, 0.10),
+      transparent 38%
+    ),
+    #f3f1e8;
+}
+
+/* Sidebar glass */
+.he-stays-page .he-stays-sidebar.he-glass {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 40px rgba(16, 47, 36, 0.10);
+}
+
+/* Results toolbar glass */
+.he-stays-page .he-stays-toolbar.he-glass {
+  background: rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 30px rgba(16, 47, 36, 0.08);
+}
+
+/* Property card glass */
+.he-stays-page .he-stay-card.he-glass {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 38px rgba(16, 47, 36, 0.11);
+  overflow: hidden;
+}
+
+/* Keep card content transparent */
+.he-stays-page .he-stay-card .he-stay-information {
+  background: transparent !important;
+}
+
+/* Premium hover */
+.he-stays-page .he-stay-card.he-glass:hover {
+  transform: translateY(-5px);
+  border-color: rgba(215, 184, 121, 0.8);
+  box-shadow: 0 20px 50px rgba(16, 47, 36, 0.16);
+}
+
+.he-stays-listing {
+  outline: 5px solid red !important;
+}
+
+/* FORCE GLASS EFFECT ON EXISTING ELEMENTS */
+
+.he-stays-page .he-stays-sidebar {
+  background: rgba(255, 255, 255, 0.42) !important;
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 15px 40px rgba(16, 47, 36, 0.12);
+}
+
+.he-stays-page .he-stays-toolbar {
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+}
+
+.he-stays-page .he-stay-card {
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow: 0 12px 38px rgba(16, 47, 36, 0.12);
+}
+
+
+/* =====================================
+   HIMACHAL ESCAPES - VISIBLE GLASS
+===================================== */
+
+.he-stays-page .he-stays-listing {
+  position: relative;
+  background:
+    linear-gradient(
+      rgba(9, 31, 24, 0.35),
+      rgba(9, 31, 24, 0.25)
+    ),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90")
+    center / cover fixed !important;
+}
+
+/* Filter panel */
+.he-stays-page .he-stays-sidebar {
+  background: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Results toolbar */
+.he-stays-page .he-stays-toolbar {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Property information glass */
+.he-stays-page .he-stay-card {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+.he-stays-page .he-stay-information {
+  background: rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  color: #ffffff;
+}
+
+.he-stays-page .he-stay-information h3,
+.he-stays-page .he-stay-bottom strong {
+  color: #173b2d;
+}
+
+/* Gold glass accents */
+.he-stays-page .he-stay-card:hover {
+  border-color: #d7b879;
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+}
+
+/* =====================================
+   TEXT VISIBILITY & READABILITY
+===================================== */
+
+.he-stays-page .he-stay-information {
+  color: #173b2d !important;
+  text-shadow: none !important;
+}
+
+.he-stays-page .he-stay-information h3,
+.he-stays-page .he-stay-information h4,
+.he-stays-page .he-stay-information p,
+.he-stays-page .he-stay-information span,
+.he-stays-page .he-stay-information strong,
+.he-stays-page .he-stay-information label {
+  color: #173b2d !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.he-stays-page .he-stays-sidebar,
+.he-stays-page .he-stays-toolbar {
+  color: #173b2d !important;
+}
+
+.he-stays-page .he-stays-sidebar h2,
+.he-stays-page .he-stays-sidebar h3,
+.he-stays-page .he-stays-sidebar label,
+.he-stays-page .he-stays-sidebar span,
+.he-stays-page .he-stays-toolbar h2,
+.he-stays-page .he-stays-toolbar h3,
+.he-stays-page .he-stays-toolbar p,
+.he-stays-page .he-stays-toolbar span {
+  color: #173b2d !important;
+  opacity: 1 !important;
+}
+
+/* Buttons must remain readable */
+.he-stays-page button {
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================
+   HIMACHAL ESCAPES
+   PREMIUM + HIGH READABILITY THEME
+========================================== */
+
+.he-stays-page {
+  --he-forest: #173f32;
+  --he-forest-dark: #0d2c23;
+  --he-gold: #b68a45;
+  --he-cream: #fbfaf5;
+  --he-text: #24382f;
+  --he-muted: #64736b;
+}
+
+/* PROPERTY CARD */
+.he-stays-page .he-stay-card {
+  background: var(--he-cream) !important;
+  border: 1px solid #e4dfd2 !important;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 40, 30, 0.16);
+}
+
+/* MAIN TEXT AREA — SOLID BACKGROUND */
+.he-stays-page .he-stay-information {
+  background: #fbfaf5 !important;
+  color: var(--he-text) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 22px !important;
+}
+
+/* PROPERTY NAME */
+.he-stays-page .he-stay-information h1,
+.he-stays-page .he-stay-information h2,
+.he-stays-page .he-stay-information h3,
+.he-stays-page .he-stay-information h4 {
+  color: #173f32 !important;
+  font-weight: 700;
+  opacity: 1 !important;
+}
+
+/* DESCRIPTION AND DETAILS */
+.he-stays-page .he-stay-information p,
+.he-stays-page .he-stay-information span,
+.he-stays-page .he-stay-information label,
+.he-stays-page .he-stay-information div {
+  color: #40564b;
+  opacity: 1 !important;
+}
+
+/* LOCATION */
+.he-stays-page .he-stay-information .location,
+.he-stays-page .he-stay-information small {
+  color: #68776e !important;
+}
+
+/* PRICE */
+.he-stays-page .he-stay-bottom {
+  color: #173f32 !important;
+}
+
+.he-stays-page .he-stay-bottom strong {
+  color: #174b38 !important;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/* VIEW DETAILS BUTTON */
+.he-stays-page .he-stay-information button,
+.he-stays-page .he-stay-card button {
+  background: #173f32 !important;
+  color: #ffffff !important;
+  border: 1px solid #173f32 !important;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.he-stays-page .he-stay-card button:hover {
+  background: #b68a45 !important;
+  border-color: #b68a45 !important;
+  color: #ffffff !important;
+}
+
+/* FILTER SIDEBAR — LIGHT GLASS */
+.he-stays-page .he-stays-sidebar {
+  background: rgba(251, 250, 245, 0.91) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #173f32 !important;
+}
+
+/* FILTER TEXT */
+.he-stays-page .he-stays-sidebar h2,
+.he-stays-page .he-stays-sidebar h3,
+.he-stays-page .he-stays-sidebar label,
+.he-stays-page .he-stays-sidebar span {
+  color: #244638 !important;
+  opacity: 1 !important;
+}
+
+/* RESULTS TOOLBAR — LIGHT GLASS */
+.he-stays-page .he-stays-toolbar {
+  background: rgba(251, 250, 245, 0.93) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid #e4dfd2 !important;
+  color: #173f32 !important;
+}
+
+/* SORT LABEL AND SELECT */
+.he-stays-page .he-stays-toolbar label {
+  color: #40564b !important;
+}
+
+.he-stays-page .he-stays-toolbar select {
+  background: #ffffff !important;
+  color: #173f32 !important;
+  border: 1px solid #d8dfd8 !important;
+}
+
+/* PROPERTY TYPE BADGE */
+.he-stays-page .he-stay-card .badge,
+.he-stays-page .he-stay-card .property-type {
+  background: #173f32 !important;
+  color: #ffffff !important;
+}
+
+/* CARD HOVER */
+.he-stays-page .he-stay-card:hover {
+  border-color: #b68a45 !important;
+  box-shadow: 0 16px 38px rgba(15, 40, 30, 0.2);
+  transform: translateY(-3px);
+  transition: 0.25s ease;
+}
+
+
+/* ==========================================
+   HIMACHAL ESCAPES — HERO HEADING
+   PREMIUM FOREST + GOLD THEME
+========================================== */
+
+/* Heading content panel */
+.he-stays-page .he-stays-listing-heading > div:first-child {
+  display: inline-block;
+  max-width: 100%;
+  padding: 20px 26px;
+  background: linear-gradient(
+    110deg,
+    rgba(8, 31, 24, 0.88),
+    rgba(8, 31, 24, 0.48)
+  );
+  border-left: 4px solid #d7b879;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Explore our collection */
+.he-stays-page .he-stays-listing-heading .he-stays-kicker {
+  display: block;
+  color: #e5c58a !important;
+  -webkit-text-fill-color: #e5c58a !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  opacity: 1 !important;
+}
+
+/* Stays in Himachal Pradesh */
+.he-stays-page .he-stays-listing-heading h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 50px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  margin: 0 0 14px;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9) !important;
+  opacity: 1 !important;
+}
+
+/* Subtitle */
+.he-stays-page .he-stays-listing-heading p {
+  color: #f4f5ef !important;
+  -webkit-text-fill-color: #f4f5ef !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.6;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  opacity: 1 !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .he-stays-page .he-stays-listing-heading > div:first-child {
+    padding: 16px 18px;
+  }
+
+  .he-stays-page .he-stays-listing-heading h2 {
+    font-size: 30px !important;
+  }
+}
+/* REMOVE HEADING BOX / BORDER / BACKGROUND */
+
+.he-stays-page .he-stays-listing-heading > div:first-child {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* HEADING TEXT */
+
+.he-stays-page .he-stays-listing-heading h2 {
+  color: #ffffff !important;
+  font-size: clamp(36px, 4vw, 52px) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* SUBTITLE */
+
+.he-stays-page .he-stays-listing-heading p {
+  color: #ffffff !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* KICKER */
+
+.he-stays-page .he-stays-kicker {
+  color: #e3bd79 !important;
+}

@@ -1,0 +1,139 @@
+
+.owner-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 265px;
+  background: #173b2d;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px;
+  z-index: 100;
+}
+
+.owner-brand {
+  padding: 0 12px 25px;
+  border-bottom: 1px solid #ffffff24;
+}
+
+.owner-brand h2 {
+  margin: 0;
+  color: #e4c47c;
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  font-size: 22px;
+}
+
+.owner-brand span {
+  display: block;
+  margin-top: 6px;
+  color: #c6d3ca;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.owner-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 10px;
+  border-bottom: 1px solid #ffffff24;
+}
+
+.owner-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d8bd7b;
+  color: #173b2d;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.owner-profile strong,
+.owner-profile small {
+  display: block;
+}
+
+.owner-profile strong {
+  font-size: 13px;
+}
+
+.owner-profile small {
+  margin-top: 5px;
+  color: #c1cec5;
+  font-size: 11px;
+}
+
+.owner-navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 15px;
+}
+
+.owner-group-title {
+  margin: 20px 12px 9px;
+  color: #b7c8bd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.owner-navigation button,
+.owner-logout {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 12px;
+  margin: 3px 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #e4eae5;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.owner-navigation button span {
+  width: 20px;
+  color: #e4c47c;
+  font-size: 17px;
+  text-align: center;
+}
+
+.owner-navigation button:hover,
+.owner-navigation button.active {
+  background: #ffffff19;
+  color: #e4c47c;
+}
+
+.owner-logout {
+  flex-shrink: 0;
+  border-top: 1px solid #ffffff24;
+  border-radius: 0;
+  padding-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .owner-sidebar {
+    width: 210px;
+    padding: 18px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .owner-sidebar {
+    width: 175px;
+  }
+
+  .owner-brand h2 {
+    font-size: 17px;
+  }
+}

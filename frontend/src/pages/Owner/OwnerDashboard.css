@@ -1,0 +1,384 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.owner-layout {
+  min-height: 100vh;
+  background: #f5f6f3;
+  color: #26372f;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Main area */
+.owner-main {
+  min-height: 100vh;
+  min-width: 0;
+  margin-left: 265px;
+}
+
+.owner-header {
+  min-height: 85px;
+  padding: 18px 35px;
+  background: #fff;
+  border-bottom: 1px solid #e8eae6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.owner-header h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #203c2e;
+}
+
+.owner-header p {
+  margin: 6px 0 0;
+  color: #89928c;
+  font-size: 12px;
+}
+
+.owner-header-user {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+}
+
+.owner-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d8bd7b;
+  color: #173b2d;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.owner-content {
+  padding: 30px 35px;
+}
+
+/* Welcome */
+.owner-welcome {
+  margin-bottom: 25px;
+}
+
+.owner-welcome h1 {
+  margin: 0;
+  color: #1b3e2f;
+  font-size: 25px;
+}
+
+.owner-welcome p {
+  margin-top: 8px;
+  color: #808a83;
+  font-size: 14px;
+}
+
+/* Statistics */
+.owner-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.owner-stat-card,
+.owner-panel {
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e9ebe6;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #173b2d08;
+}
+
+.owner-stat-card span {
+  color: #77827a;
+  font-size: 13px;
+}
+
+.owner-stat-card h2 {
+  margin: 15px 0 8px;
+  color: #1d4935;
+  font-size: 27px;
+}
+
+.owner-stat-card small {
+  color: #9aa29c;
+  font-size: 11px;
+}
+
+.owner-panel {
+  margin-bottom: 22px;
+  min-height: 140px;
+}
+
+.owner-panel h3 {
+  margin: 0 0 15px;
+  color: #244533;
+  font-size: 17px;
+}
+
+.owner-panel p {
+  color: #879189;
+  font-size: 13px;
+}
+
+/* Loading and errors */
+.owner-loading,
+.owner-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #f5f6f3;
+  color: #173b2d;
+}
+
+.owner-error button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #173b2d;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* My Property Page */
+.property-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.property-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.property-page-heading h1 {
+  margin: 0;
+  color: #1b3e2f;
+  font-size: 25px;
+}
+
+.property-page-heading p {
+  margin-top: 8px;
+  color: #808a83;
+  font-size: 14px;
+}
+
+.property-status {
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: #e4f1e8;
+  color: #247344;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.property-form-card {
+  background: #fff;
+  border: 1px solid #e9ebe6;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #173b2d08;
+}
+
+.property-form-card h3 {
+  color: #244533;
+  font-size: 17px;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.property-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.property-form-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #46594d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.property-form-card input,
+.property-form-card textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #dce3dc;
+  border-radius: 7px;
+  background: #fff;
+  color: #26372f;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.property-form-card input:focus,
+.property-form-card textarea:focus {
+  border-color: #557b61;
+  box-shadow: 0 0 0 3px #557b6118;
+}
+
+.property-form-card textarea {
+  resize: vertical;
+}
+
+.property-form-card .full-width {
+  grid-column: 1 / -1;
+}
+
+.property-checkbox {
+  flex-direction: row !important;
+  align-items: center;
+  align-self: end;
+  min-height: 42px;
+}
+
+.property-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: #173b2d;
+}
+
+.property-save-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.property-save-button,
+.property-secondary-button {
+  border: 0;
+  border-radius: 7px;
+  background: #173b2d;
+  color: white;
+  padding: 13px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.property-save-button:hover,
+.property-secondary-button:hover {
+  background: #24543d;
+}
+
+.property-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.property-secondary-button {
+  margin-top: 15px;
+}
+
+.property-alert {
+  padding: 13px 16px;
+  border-radius: 7px;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.property-alert.success {
+  background: #e7f4e9;
+  color: #236b39;
+}
+
+.property-alert.error {
+  background: #fcebea;
+  color: #a12b2b;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .owner-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .owner-main {
+    margin-left: 210px;
+  }
+
+  .owner-content {
+    padding: 20px 15px;
+  }
+
+  .owner-header {
+    padding: 15px;
+  }
+
+  .owner-header-user span {
+    display: none;
+  }
+
+  .property-form-card {
+    padding: 18px;
+  }
+
+  .property-page-heading h1 {
+    font-size: 21px;
+  }
+
+  .property-form-grid {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .property-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-form-card .full-width {
+    grid-column: auto;
+  }
+
+  .property-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .property-save-row {
+    justify-content: stretch;
+  }
+
+  .property-save-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .owner-main {
+    margin-left: 175px;
+  }
+
+  .owner-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-header h2 {
+    font-size: 17px;
+  }
+}

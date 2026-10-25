@@ -1,0 +1,1023 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap");
+
+.or-page {
+  /* >>> Set this to your hero photo (file in /public) <<< */
+  --or-bg-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=90");
+
+  --or-pine: #1f4d3a;
+  --or-forest: #0e2a1e;
+  --or-gold: #e2bd7a;
+  --or-gold-soft: #f0d9a8;
+  --or-text: #ffffff;
+  --or-text-soft: rgba(255, 255, 255, 0.85);
+  --or-muted: rgba(255, 255, 255, 0.72);
+  --or-error: #ffb4a3;
+  --or-ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+
+  /* glass tokens: clear, bright, heavily blurred */
+  --or-glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.07) 55%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --or-glass-tile: rgba(255, 255, 255, 0.1);
+  --or-glass-tile-hover: rgba(255, 255, 255, 0.2);
+  --or-glass-border: rgba(255, 255, 255, 0.38);
+  --or-glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  --or-glass-blur: blur(28px) saturate(140%);
+
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b2218 0%, #153629 50%, #1f4d3a 100%);
+  color: var(--or-text);
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 32px 16px 64px;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fixed photo behind everything, like the homepage hero */
+.or-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--or-bg-image);
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+/* Light dark-wash so the photo stays visible but text stays readable */
+.or-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 22, 16, 0.3) 0%,
+    rgba(6, 22, 16, 0.15) 50%,
+    rgba(6, 22, 16, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.or-page *,
+.or-page *::before,
+.or-page *::after {
+  box-sizing: border-box;
+}
+
+.or-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Side panel ---------- */
+
+.or-aside {
+  background: var(--or-glass-bg);
+  -webkit-backdrop-filter: var(--or-glass-blur);
+  backdrop-filter: var(--or-glass-blur);
+  border: 1px solid var(--or-glass-border);
+  box-shadow:
+    var(--or-glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 1px 0 0 rgba(255, 255, 255, 0.2);
+  color: var(--or-text);
+  border-radius: 28px;
+  padding: 24px 20px 16px;
+  position: sticky;
+  top: 24px;
+}
+
+.or-aside h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 4px 16px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.or-scene-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  line-height: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.or-scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.or-cloud {
+  animation: or-drift 70s linear infinite;
+}
+
+.or-cloud-1 {
+  animation-duration: 75s;
+  animation-delay: -30s;
+}
+
+.or-cloud-2 {
+  animation-duration: 105s;
+  animation-delay: -70s;
+}
+
+.or-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: or-pulse 2s ease-out infinite;
+}
+
+.or-steps {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.or-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  color: var(--or-text-soft);
+  font-weight: 500;
+  font-size: 15px;
+  border: 1px solid transparent;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.or-steps li.is-current {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: var(--or-text);
+}
+
+.or-step-dot {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--or-ease);
+}
+
+.or-steps li.is-done .or-step-dot,
+.or-steps li.is-current .or-step-dot {
+  background: var(--or-gold);
+  border-color: var(--or-gold);
+  color: var(--or-forest);
+}
+
+.or-steps li.is-current .or-step-dot {
+  transform: scale(1.12);
+}
+
+/* ---------- Form card (frosted glass) ---------- */
+
+.or-card {
+  background: var(--or-glass-bg);
+  -webkit-backdrop-filter: var(--or-glass-blur);
+  backdrop-filter: var(--or-glass-blur);
+  border: 1px solid var(--or-glass-border);
+  box-shadow:
+    var(--or-glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 40px 36px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft highlight glow in the top-left corner, like the reference */
+.or-card::before {
+  content: "";
+  position: absolute;
+  top: -90px;
+  left: -90px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.or-card > * {
+  position: relative;
+}
+
+.or-card > .or-bar {
+  position: absolute;
+}
+
+.or-bar {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.or-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--or-gold), var(--or-gold-soft));
+  border-radius: 0 4px 4px 0;
+  transition: width 0.7s var(--or-ease);
+}
+
+.or-card h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.12;
+  margin: 0 0 24px;
+  color: var(--or-text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+  outline: none;
+}
+
+/* outlined pill, like the small tag in the reference */
+.or-step-count {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 14px;
+  color: var(--or-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Step transition ---------- */
+
+.or-step-body.forward {
+  animation: or-slide-fwd 0.45s var(--or-ease) both;
+}
+
+.or-step-body.back {
+  animation: or-slide-back 0.45s var(--or-ease) both;
+}
+
+.or-step-body > * {
+  animation: or-rise 0.5s var(--or-ease) both;
+}
+
+.or-step-body > *:nth-child(1) { animation-delay: 0.02s; }
+.or-step-body > *:nth-child(2) { animation-delay: 0.07s; }
+.or-step-body > *:nth-child(3) { animation-delay: 0.12s; }
+.or-step-body > *:nth-child(4) { animation-delay: 0.17s; }
+.or-step-body > *:nth-child(5) { animation-delay: 0.22s; }
+.or-step-body > *:nth-child(6) { animation-delay: 0.27s; }
+
+/* ---------- Fields ---------- */
+
+.or-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.or-field > label,
+.or-field > legend {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--or-text);
+  padding: 0;
+  margin-bottom: 2px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}
+
+.or-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.or-field select,
+.or-field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--or-text);
+  color-scheme: dark;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.or-field input::placeholder,
+.or-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* dropdown list stays readable */
+.or-field select option {
+  color: #25323b;
+  background: #ffffff;
+}
+
+.or-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover,
+.or-field select:hover,
+.or-field textarea:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.or-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.or-field select:focus,
+.or-field textarea:focus {
+  border-color: var(--or-gold);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 0 4px rgba(226, 189, 122, 0.28);
+  outline: none;
+}
+
+/* browser autofill should not turn fields white */
+.or-field input:-webkit-autofill,
+.or-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--or-text);
+  caret-color: var(--or-text);
+  box-shadow: 0 0 0 1000px rgba(30, 70, 54, 0.85) inset;
+  transition: background-color 9999s ease-out;
+}
+
+.or-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.or-field input[type="file"] {
+  font: inherit;
+  color: var(--or-text-soft);
+  color-scheme: dark;
+  padding: 18px 14px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.or-field input[type="file"]:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--or-gold);
+}
+
+.or-field.has-error input:not([type="checkbox"]):not([type="radio"]),
+.or-field.has-error select,
+.or-field.has-error textarea {
+  border-color: var(--or-error);
+  animation: or-shake 0.4s ease;
+}
+
+.or-hint {
+  color: var(--or-muted);
+  font-size: 13.5px;
+}
+
+.or-error {
+  color: var(--or-error);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  animation: or-rise 0.3s var(--or-ease) both;
+}
+
+.or-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.or-phone {
+  display: flex;
+  align-items: stretch;
+}
+
+.or-phone span {
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+  font-weight: 600;
+}
+
+.or-phone input {
+  border-radius: 0 14px 14px 0 !important;
+}
+
+/* ---------- Password show/hide eye ---------- */
+
+.or-password {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* leave room on the right so text never runs under the eye */
+.or-field .or-password input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+  padding-right: 54px;
+}
+
+/* hide the browser's own reveal icon (Edge) so there is only one eye */
+.or-password input::-ms-reveal,
+.or-password input::-ms-clear {
+  display: none;
+}
+
+.or-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.or-eye svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.or-eye:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* gold while the password is visible */
+.or-eye[aria-pressed="true"] {
+  color: var(--or-gold);
+}
+
+/* ---------- Property type cards & checkboxes (mini glass tiles) ---------- */
+
+.or-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.or-type {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 20px;
+  cursor: pointer;
+  background: var(--or-glass-tile);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.25s var(--or-ease), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.or-type:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.65);
+  background: var(--or-glass-tile-hover);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.or-type input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.or-type-icon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+  color: var(--or-gold);
+  transition: transform 0.35s var(--or-ease);
+}
+
+.or-type:hover .or-type-icon {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+.or-type strong {
+  color: var(--or-text);
+}
+
+.or-type small {
+  color: var(--or-muted);
+  font-size: 13px;
+}
+
+.or-type.is-selected {
+  border-color: var(--or-gold);
+  background: rgba(226, 189, 122, 0.2);
+  box-shadow: inset 0 0 0 1px var(--or-gold), 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.or-type.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--or-gold);
+  color: var(--or-forest);
+  font-size: 13px;
+  font-weight: 700;
+  animation: or-pop 0.35s var(--or-ease) both;
+}
+
+.or-type:focus-within,
+.or-check:focus-within {
+  outline: 3px solid rgba(226, 189, 122, 0.7);
+  outline-offset: 2px;
+}
+
+.or-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.or-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--or-text);
+  background: var(--or-glass-tile);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s var(--or-ease), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.or-check:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: var(--or-glass-tile-hover);
+}
+
+.or-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--or-gold);
+}
+
+.or-check.is-selected {
+  border-color: var(--or-gold);
+  background: rgba(226, 189, 122, 0.2);
+  animation: or-pop-soft 0.3s var(--or-ease);
+}
+
+/* ---------- Photos ---------- */
+
+.or-photos {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.or-photos li {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+  animation: or-pop 0.4s var(--or-ease) both;
+}
+
+.or-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--or-ease);
+}
+
+.or-photos li:hover img {
+  transform: scale(1.06);
+}
+
+.or-photos button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(10, 30, 22, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--or-ease);
+}
+
+.or-photos button:hover {
+  background: #b93a28;
+  transform: scale(1.1);
+}
+
+.or-cover {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: rgba(10, 30, 22, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--or-gold-soft);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 189, 122, 0.55);
+}
+
+.or-agree {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500 !important;
+}
+
+.or-agree input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--or-gold);
+}
+
+/* ---------- Actions ---------- */
+
+.or-server-error {
+  background: rgba(140, 40, 28, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffe0d9;
+  border: 1px solid rgba(255, 180, 163, 0.55);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  animation: or-shake 0.4s ease;
+}
+
+.or-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.or-btn {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, transform 0.2s var(--or-ease), box-shadow 0.25s ease;
+}
+
+.or-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.or-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.or-btn-primary {
+  background: linear-gradient(180deg, rgba(47, 107, 80, 0.9), rgba(31, 77, 58, 0.95));
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.or-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(56, 128, 95, 0.95), rgba(31, 77, 58, 1));
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.or-btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.or-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.or-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--or-ease);
+}
+
+.or-btn:hover:not(:disabled) .or-arrow {
+  transform: translateX(5px);
+}
+
+.or-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: or-spin 0.7s linear infinite;
+}
+
+.or-page input:focus-visible,
+.or-page select:focus-visible,
+.or-page textarea:focus-visible,
+.or-page button:focus-visible {
+  outline: 3px solid rgba(226, 189, 122, 0.7);
+  outline-offset: 2px;
+}
+
+/* ---------- Success ---------- */
+
+.or-success {
+  max-width: 560px;
+  margin: 8vh auto 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: or-pop 0.5s var(--or-ease) both;
+}
+
+.or-success p {
+  margin: 0 0 24px;
+  color: var(--or-text-soft);
+}
+
+.or-success strong {
+  color: var(--or-text);
+}
+
+.or-check-svg {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+.or-check-circle {
+  stroke: var(--or-gold);
+  stroke-dasharray: 202;
+  stroke-dashoffset: 202;
+  animation: or-draw 0.7s var(--or-ease) 0.2s forwards;
+}
+
+.or-check-mark {
+  stroke: #fff;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: or-draw 0.45s var(--or-ease) 0.8s forwards;
+}
+
+.or-confetti-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.or-confetti {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: or-fall;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.5, 1);
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+}
+
+/* ---------- Fallback when backdrop-filter is unsupported ---------- */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .or-card,
+  .or-aside {
+    background: rgba(12, 36, 27, 0.9);
+  }
+
+  .or-type,
+  .or-check {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes or-slide-fwd {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes or-slide-back {
+  from { opacity: 0; transform: translateX(-28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes or-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes or-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes or-pop-soft {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes or-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes or-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes or-drift {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(360px); }
+}
+
+@keyframes or-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes or-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes or-fall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--rot)); }
+  100% { opacity: 0.9; transform: translate3d(40px, 110vh, 0) rotate(calc(var(--rot) + 540deg)); }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .or-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .or-aside {
+    position: static;
+    padding: 16px;
+  }
+
+  .or-aside h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+
+  .or-scene-wrap {
+    max-height: 170px;
+  }
+
+  .or-scene {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+  }
+
+  .or-steps {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+  }
+
+  .or-steps li {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+    padding: 8px 2px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .or-card {
+    padding: 30px 18px 22px;
+    border-radius: 22px;
+  }
+
+  .or-card h1 {
+    font-size: 28px;
+  }
+
+  .or-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .or-actions {
+    flex-direction: column-reverse;
+  }
+
+  .or-btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .or-page *,
+  .or-page *::before,
+  .or-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .or-confetti-wrap {
+    display: none;
+  }
+}

@@ -1,0 +1,216 @@
+
+.customer-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.customer-modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 1000px);
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: 20px;
+  background: #fffdfb;
+  box-shadow: 0 25px 80px #0005;
+}
+
+.customer-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  color: #7b1730;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+.customer-modal-image {
+  min-height: 600px;
+  background:
+    linear-gradient(180deg, transparent 65%, #102d2680),
+    url("https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=85")
+    center / cover no-repeat;
+}
+
+.customer-modal-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 38px 30px 26px;
+}
+
+.customer-modal-brand {
+  display: flex;
+  flex-direction: column;
+  color: #183d32;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.customer-modal-brand span {
+  font-size: 28px;
+}
+
+.customer-modal-brand small {
+  margin-top: 5px;
+  font-size: 9px;
+}
+
+.customer-modal-content h2 {
+  margin: 36px 0 8px;
+  color: #332821;
+  font: 30px/1.2 Georgia, serif;
+}
+
+.customer-modal-subtitle {
+  margin: 0 0 26px;
+  color: #695e58;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.customer-modal-contact,
+.customer-modal-email {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  border: 1px solid #e0e1e4;
+  border-radius: 15px;
+  background: white;
+}
+.customer-modal-email {
+  margin-bottom: 16px;
+}
+
+.customer-modal-contact span {
+  padding-left: 15px;
+  white-space: nowrap;
+  color: #403a35;
+  font-size: 14px;
+}
+
+.customer-modal-contact input,
+.customer-modal-email {
+  min-width: 0;
+  padding: 16px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.customer-modal-email {
+  border: 1px solid #e0e1e4;
+}
+
+.customer-modal-contact:focus-within,
+.customer-modal-email:focus {
+  border-color: #214c3d;
+}
+
+.customer-modal-continue {
+  width: 100%;
+  margin-top: 16px;
+  padding: 17px;
+  border: 0;
+  border-radius: 30px;
+  background: #214c3d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.customer-modal-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 34px 0 22px;
+  color: #766860;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.customer-modal-divider span {
+  height: 1px;
+  flex: 1;
+  background: #ded8d3;
+}
+
+.customer-modal-google {
+  min-height: 55px;
+  border: 1px solid #e0e1e4;
+  border-radius: 30px;
+  background: white;
+  color: #3d4858;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.customer-modal-google strong {
+  margin-right: 12px;
+  color: #4285f4;
+  font-size: 20px;
+}
+
+.customer-modal-email-option,
+.customer-modal-owner {
+  margin-top: 15px;
+  border: 0;
+  background: transparent;
+  color: #214c3d;
+  cursor: pointer;
+}
+
+.customer-modal-terms {
+  margin-top: 35px;
+  color: #786e68;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.customer-modal-terms a {
+  color: #8b2039;
+}
+
+.customer-modal-owner {
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .customer-modal {
+    grid-template-columns: 1fr;
+    width: min(100%, 440px);
+    max-height: 94vh;
+  }
+
+  .customer-modal-image {
+    display: none;
+  }
+
+  .customer-modal-content {
+    padding: 34px 22px 24px;
+  }
+
+  .customer-modal-content h2 {
+    margin-top: 25px;
+    font-size: 27px;
+  }
+
+  .customer-modal-divider {
+    margin-top: 25px;
+  }
+}

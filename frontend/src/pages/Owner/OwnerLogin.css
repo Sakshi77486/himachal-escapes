@@ -1,0 +1,94 @@
+
+.owner-login {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(8, 30, 23, 0.88), rgba(8, 30, 23, 0.92)),
+    url("/images/himachal-mountains.jpg") center/cover no-repeat;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.owner-login form {
+  width: 100%;
+  max-width: 420px;
+  padding: 45px 38px;
+  background: #faf8f0;
+  border: 1px solid #c5a45b;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.owner-login h2 {
+  margin: 0 0 32px;
+  color: #173c2d;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.owner-login input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #d6d2c5;
+  border-radius: 7px;
+  background: #fff;
+  color: #173c2d;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.owner-login input:focus {
+  border-color: #b99a50;
+  box-shadow: 0 0 0 3px rgba(185, 154, 80, 0.15);
+}
+
+.owner-login input::placeholder {
+  color: #888b82;
+}
+
+.owner-login button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 7px;
+  background: #174632;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.owner-login button:hover:not(:disabled) {
+  background: #236044;
+  transform: translateY(-2px);
+}
+
+.owner-login button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.owner-login .error {
+  margin: 0 0 15px;
+  color: #b42318;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .owner-login form {
+    padding: 35px 24px;
+  }
+
+  .owner-login h2 {
+    font-size: 26px;
+  }
+}
